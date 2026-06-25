@@ -1,0 +1,251 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Cart</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'user/assets/images/favicon.png'%}">
+
+    <!-- CSS
+    ============================================ -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/bootstrap.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/font-awesome.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/flaticon/flaticon.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick-theme.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/jquery-ui.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/sal.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/magnific-popup.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/base.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/style.min.css'%}">
+
+</head>
+
+
+<body class="sticky-header">
+    <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+<![endif]-->
+    <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+    <!-- Start Header -->
+    {% include 'user/header.html' %}
+    <!-- End Header -->
+
+    <main class="main-wrapper">
+
+        <!-- Start Cart Area  -->
+        <div class="axil-product-cart-area axil-section-gap">
+            <div class="container">
+                <div class="axil-product-cart-wrap">
+                    <div class="product-table-heading">
+                        <h4 class="title">Cart</h4>
+                        <!-- <a href="#" class="cart-clear">Clear Shoping Cart</a> -->
+                    </div>
+                    <div class="table-responsive">
+                        <form method="POST" id="myform" action="/user/placeorder" class="aa-login-form">
+
+                            {% csrf_token %}
+             
+                            
+                            <br/>
+                            <input type="radio" id="pcash" value="Cash" checked name="paymentoption" /> <b>Cash</b>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" id="pupi" value="UPI"  name="paymentoption" /> <b>UPI</b>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <!-- <input type="radio" id="pcard" value="Card" name="paymentoption" /> <b>CreditCart / Debitcart</b>
+                            <div class="icon-container" style="margin-left: 190px;">
+                              <i class="fa fa-cc-visa" style="color:navy;"></i>
+                              <i class="fa fa-cc-amex" style="color:blue;"></i>
+                              <i class="fa fa-cc-mastercard" style="color:red;"></i>
+                              <i class="fa fa-cc-discover" style="color:orange;"></i>
+                            </div> -->
+                
+                        
+                            <div id="upiimg">
+                            <img src="https://chennaibankauction.com/wp-content/uploads/2023/05/GPay-id-logo.jpg" style="width:100px;height:100px;" >
+                            Either Scan Image or Enter UPI No
+                          </div>
+                            <div class="form-group" id="upitxt">
+                              <label for="">UPI<span>*</span></label>
+                              <input class="form-control" type="varchar" name="txt1" placeholder="Name">
+                            </div>
+                            
+                            <div class="form-group" id="txt1">
+                              
+                              <label for="">Name<span>*</span></label>
+                              <input class="form-control" type="varchar" name="txt1" placeholder="Name">
+                            </div>
+                            <div class="form-group" id="txt2">
+                              <label for="">Card No<span>*</span></label>
+                              <input class="form-control" type="number"  name="txt2" placeholder="4134 - 1024 - 3640">
+                            </div>
+                            <div class="form-group" id="txt3">
+                              <label for="">CVV<span>*</span></label>
+                              <input class="form-control" type="number" name="txt3" placeholder="Card No">
+                            </div>
+                          
+                
+                    
+    
+                          <br/><br/>
+                          <h4>Shipping Information</h4>
+                          <br/>
+                          
+                          
+                          <div class="form-group" >
+                            <label for="">Mobile No<span>*</span></label>
+                            <input class="form-control" type="number" name="smobile" placeholder="Shipping Mobile No" required>
+                          </div>
+                          <div class="form-group">
+                            <label for="">Address<span>*</span></label>
+                            <input class="form-control" type="text" name="saddress" placeholder="Shipping Address" required>
+                          </div>
+                            <div class="tile-footer">
+                              <button type="submit" class="aa-browse-btn btn btn-success">Place Order</button>
+                            </div>
+                          </form>
+    
+    
+    
+    
+    
+                    </div>
+                    
+                    
+                </div>
+            </div>
+        </div>
+        <!-- End Cart Area  -->
+
+    </main>
+
+
+    <div class="service-area">
+        <div class="container">
+            <!-- <div class="row row-cols-xl-4 row-cols-sm-2 row-cols-1 row--20">
+                <div class="col">
+                    <div class="service-box service-style-2">
+                        <div class="icon">
+                            <img src="{% static 'user/assets/images/icons/service1.png'%}" alt="Service">
+                        </div>
+                        <div class="content">
+                            <h6 class="title">Fast &amp; Secure Delivery</h6>
+                            <p>Tell about your service.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="service-box service-style-2">
+                        <div class="icon">
+                            <img src="{% static 'user/assets/images/icons/service2.png'%}" alt="Service">
+                        </div>
+                        <div class="content">
+                            <h6 class="title">Money Back Guarantee</h6>
+                            <p>Within 10 days.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="service-box service-style-2">
+                        <div class="icon">
+                            <img src="{% static 'user/assets/images/icons/service3.png'%}" alt="Service">
+                        </div>
+                        <div class="content">
+                            <h6 class="title">24 Hour Return Policy</h6>
+                            <p>No question ask.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="service-box service-style-2">
+                        <div class="icon">
+                            <img src="{% static 'user/assets/images/icons/service4.png'%}" alt="Service">
+                        </div>
+                        <div class="content">
+                            <h6 class="title">Pro Quality Support</h6>
+                            <p>24/7 Live support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <!-- Start Footer Area  -->
+    {% include 'user/footer.html' %}
+    <!-- End Footer Area  -->
+
+     
+     
+
+ 
+    <!-- JS
+============================================ -->
+    <!-- Modernizer JS -->
+    <script src="static/user/assets/js/vendor/modernizr.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="static/user/assets/js/vendor/jquery.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="static/user/assets/js/vendor/popper.min.js"></script>
+    <script src="static/user/assets/js/vendor/bootstrap.min.js"></script>
+    <script src="static/user/assets/js/vendor/slick.min.js"></script>
+    <script src="static/user/assets/js/vendor/js.cookie.js"></script>
+    <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+    <script src="static/user/assets/js/vendor/jquery-ui.min.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.countdown.min.js"></script>
+    <script src="static/user/assets/js/vendor/sal.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.magnific-popup.min.js"></script>
+    <script src="static/user/assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/counterup.js"></script>
+    <script src="static/user/assets/js/vendor/waypoints.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="static/user/assets/js/main.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+ $("input[name='paymentoption']").click(function () {
+   if ($("#pcard").is(":checked")) {
+     $("#txt1").show();
+     $("#txt2").show();
+     $("#txt3").show();
+     $("#upitxt").hide();
+     $("#upiimg").hide();
+   } else if ($("#pupi").is(":checked")) {
+ 
+     $("#txt1").hide();
+     $("#txt2").hide();
+     $("#txt3").hide();
+     $("#upitxt").show();
+     $("#upiimg").show();
+   }else{
+     $("#txt1").hide();
+     $("#txt2").hide();
+     $("#txt3").hide();
+     $("#upitxt").hide();
+     $("#upiimg").hide();
+   }
+ });
+ });
+ 
+ $(document).ready(function () {
+ $("#txt1").hide();
+ $("#txt2").hide();
+ $("#txt3").hide();
+ $("#upitxt").hide();
+     $("#upiimg").hide();
+ });
+     </script>
+
+</body>
+
+</html>

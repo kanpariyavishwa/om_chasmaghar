@@ -1,0 +1,113 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Wishlist</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'user/assets/images/favicon.png' %}">
+
+    <!-- CSS
+    ============================================ -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/flaticon/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/jquery-ui.min.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/sal.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/base.css' %}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/style.min.css' %}">
+
+</head>
+
+
+<body class="sticky-header">
+    <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+<![endif]-->
+    <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+    <!-- Start Header -->
+    {% include 'user/header.html' %}
+    <!-- End Header -->
+
+    <main class="main-wrapper">
+
+        <!-- Start Wishlist Area  -->
+        <div class="axil-wishlist-area axil-section-gap">
+            <div class="container">
+                <div class="product-table-heading">
+                    <h4 class="title">My WishList </h4>
+                </div>
+                <div class="table-responsive">
+                    <table class="table axil-product-table axil-wishlist-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="product-remove">Remove</th>
+                                <th scope="col" class="product-thumbnail">Product</th>
+                                <th scope="col" class="product-title">Name</th>
+                                <th scope="col" class="product-price"> Price</th>
+                                 <!-- <th scope="col" class="product-add-cart"></th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in mydata %}
+                            <tr>
+                                <td><a href='/user/removewishlist/{{i.0}}'>Remove</a></td>
+                                <td><img src='/media/{{i.1}}' width="100px"></td>
+                                <td><a href="/user/details/{{i.0}}">{{i.2}}</a></td>
+                                <td>{{i.3}}</td>
+                                 <!-- <td>{{i.5}}</td> -->
+                            </tr>
+                            {% endfor %}
+                         
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- End Wishlist Area  -->
+    </main>
+
+ 
+    <!-- Start Footer Area  -->
+    {% include 'user/footer.html' %}
+    <!-- End Footer Area  -->
+ 
+ 
+ 
+    <!-- JS
+============================================ -->
+    <!-- Modernizer JS -->
+    <script src="static/user/assets/js/vendor/modernizr.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="static/user/assets/js/vendor/jquery.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="static/user/assets/js/vendor/popper.min.js"></script>
+    <script src="static/user/assets/js/vendor/bootstrap.min.js"></script>
+    <script src="static/user/assets/js/vendor/slick.min.js"></script>
+    <script src="static/user/assets/js/vendor/js.cookie.js"></script>
+    <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+    <script src="static/user/assets/js/vendor/jquery-ui.min.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.countdown.min.js"></script>
+    <script src="static/user/assets/js/vendor/sal.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.magnific-popup.min.js"></script>
+    <script src="static/user/assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/counterup.js"></script>
+    <script src="static/user/assets/js/vendor/waypoints.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="static/user/assets/js/main.js"></script>
+
+</body>
+
+</html>

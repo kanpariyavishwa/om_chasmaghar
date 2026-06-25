@@ -1,0 +1,142 @@
+{% load static %}
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Admin Panel</title>
+    <meta name="description" content="Sufee Admin - HTML5 Admin Template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="{% static 'admin/apple-icon.png'%}">
+    <link rel="shortcut icon" href="{% static 'admin/favicon.ico'%}">
+
+
+    <link rel="stylesheet" href="{% static 'admin/vendors/bootstrap/dist/css/bootstrap.min.css'%}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/font-awesome/css/font-awesome.min.css'%}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/themify-icons/css/themify-icons.css'5}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/flag-icon-css/css/flag-icon.min.css'%}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/selectFX/css/cs-skin-elastic.css'%}">
+
+    <link rel="stylesheet" href="{% static 'admin/css/style.css'%}">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+
+
+
+</head>
+
+<body>
+    <!-- Left Panel -->
+
+    {% include 'admin/sidebar.html' %}
+    <!-- /#left-panel -->
+
+    <!-- Left Panel -->
+
+    <!-- Right Panel -->
+
+    <div id="right-panel" class="right-panel">
+
+        <!-- Header-->
+        {% include 'admin/header.html' %}
+        <!-- /header -->
+        <!-- Header-->
+
+        <div class="breadcrumbs">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Tables</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+                            <li><a href="#">Dashboard</a></li>
+                            <li><a href="#">Table</a></li>
+                            <li class="active">Basic table</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content mt-3">
+            <div class="animated fadeIn">
+                <div class="row">
+                   
+
+                  
+
+                    <div class="col-lg-7">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title">Category</strong>
+                            </div>
+                            <div class="card-body">
+                                {% if messages %}
+                                {% for msg in messages %}
+                                    <div class="alert alert-{{msg.level_tag}}" role="alert">
+                                        {{msg.message}}
+                                    </div>
+                                {% endfor %}
+                                {% endif %}
+                                <form method="post" action="/category1">
+                                    {% csrf_token %}
+                                <table class="table">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th scope="col">Category_id</th>
+                                            <th scope="col">Category_name</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for i in mydata %}
+                                        <tr>
+                                            <td>{{i.0}}</td>
+                                            <td>{{i.1}}</td>
+                                            
+                                            <td><a href='categoryedit/{{i.0}}'>edit</a>|
+                                                <a href='categorydelete/{{i.0}}' onclick="return confirm('Are You Sure?')">delete</a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+
+                 
+                </div>
+            </div><!-- .animated -->
+        </div><!-- .content -->
+
+
+    </div><!-- /#right-panel -->
+
+    <!-- Right Panel -->
+
+
+    <script src="static/admin/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="static/admin/vendors/popper.js/dist/umd/popper.min.js"></script>
+    <script src="static/admin/vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="static/admin/assets/js/main.js"></script>
+
+
+</body>
+
+</html>

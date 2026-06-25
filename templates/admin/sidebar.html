@@ -1,0 +1,102 @@
+{% load static %}
+
+<aside id="left-panel" class="left-panel">
+    <nav class="navbar navbar-expand-sm navbar-default">
+
+        <div class="navbar-header">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa fa-bars"></i>
+            </button><br>
+            <h3 style="color: white;">Admin Panel</h3>
+            <!--<a class="navbar-brand" href="./"><img src="{% static 'admin/images/logo.png'%}" alt="Logo"></a>
+            <a class="navbar-brand hidden" href="./"><img src="{% static 'admin/images/logo2.png'%}" alt="Logo"></a>-->
+        </div>
+
+        <div id="main-menu" class="main-menu collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <!-- <li> 
+                    <a href="/mydashboard.html"> <i class="menu-icon fa fa-dashboard"></i>MyDashboard </a>
+                </li>-->
+                <li>
+                    <a href="/mydashboard"><i class="menu-icon fa fa-dashboard"></i>Dashboard</a>
+                </li>
+                <h3 class="menu-title">UI elements</h3><!-- /.menu-title -->
+                <li class="menu-item-has-children dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon fa fa-laptop"></i>Forms</a>
+                    <ul class="sub-menu children dropdown-menu">
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-admin">Admin</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-appointment">Appointment</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-area">Area</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-attendance">Attendance</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-brand">Brand</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-category">Category</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-subcategory">Subcategory</a></li>
+                        <!--<li><i class="fa fa-puzzle-piece"></i><a href="/add-customer">Customer</a></li> -->
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-employee">Emplopyee</a></li>
+                        <!-- <li><i class="fa fa-puzzle-piece"></i><a href="/add-feedback">Feedback</a></li>   -->
+                         <!-- <li><i class="fa fa-puzzle-piece"></i><a href="/add-order">Order</a></li> 
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-orderdetail">Orderdetail</a></li>   -->
+                         <!-- <li><i class="fa fa-puzzle-piece"></i><a href="/add-payment">Payment</a></li>  -->
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-product">Product</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-productimage">Productimage</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-salary">Salary</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/add-service">Service</a></li>
+                        <!-- <li><i class="fa fa-puzzle-piece"></i><a href="/add-shipping">Shipping</a></li>  -->
+                    </ul>
+                </li>
+                <li class="menu-item-has-children dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon fa fa-table"></i>Tables</a>
+                    <ul class="sub-menu children dropdown-menu">
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-admin">Admin</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-appointment">Appointment</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-area">Area</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-service">Service</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-attendance">Attendance</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-brand">Brand</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-category">Category</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-subcategory">Subcategory</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-customer">Customer</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-employee">Employee</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-feedback">Feedback</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-order">Order</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-orderdetail">Orderdetail</a></li>
+                       <li><i class="fa fa-puzzle-piece"></i><a href="/view-payment">Payment</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-product">Product</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-productimage">Productimage</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-salary">Salary</a></li>
+                        <li><i class="fa fa-puzzle-piece"></i><a href="/view-shipping">Shipping</a></li>
+                   
+                    </ul>
+                </li>
+                <!--<li class="menu-item-has-children active dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon fa fa-th"></i>Forms</a>
+                    <ul class="sub-menu children dropdown-menu">
+                        <li><i class="menu-icon fa fa-th"></i><a href="forms-basic.html">Basic Form</a></li>
+                        <li><i class="menu-icon fa fa-th"></i><a href="forms-advanced.html">Advanced Form</a></li>
+                    </ul>
+                </li>-->
+                <h3 class="menu-title">Report</h3><!-- /.menu-title -->
+                <li class="menu-item-has-children dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon fa fa-glass"></i>Report</a>
+                    <ul class="sub-menu children dropdown-menu">
+                        
+                        <!-- <li><i class="menu-icon fa fa-paper-plane"></i><a href="/reportorder">Orderreport</a></li> -->
+                        <li><i class="menu-icon fa fa-paper-plane"></i><a href="/reportproduct1">CategoryProduct</a></li>
+                        <li><i class="menu-icon fa fa-paper-plane"></i><a href="/reportproductb1">Brandproduct</a></li>
+                         <li><i class="menu-icon fa fa-paper-plane"></i><a href="/reportorder">OrderDate</a></li>
+                        <li><i class="menu-icon fa fa-paper-plane"></i><a href="/reportorder3">OrderUser</a></li>
+                    </ul>
+                </li>
+                
+                <h3 class="menu-title">Settings</h3><!-- /.menu-title -->
+                <li class="menu-item-has-children dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon fa fa-glass"></i>Account</a>
+                    <ul class="sub-menu children dropdown-menu">
+                        
+                        <li><i class="menu-icon fa fa-paper-plane"></i><a href="pages-forget.html">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div><!-- /.navbar-collapse -->
+    </nav>
+</aside>

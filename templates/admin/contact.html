@@ -1,0 +1,13 @@
+
+{% load static %}
+<html>
+    <body>
+        <form action="/mailprocess" method="post">
+            {% csrf_token %}
+            to: <input type="text" name="txt1">
+            subject: <input type="text" name="txt2">
+            body: <input type="text" name="txt3">
+            <input type="submit">
+        </form>
+    </body>
+</html>

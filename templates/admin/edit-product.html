@@ -1,0 +1,209 @@
+{% load static %}
+
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Admin Panel</title>
+    <meta name="description" content="Sufee Admin - HTML5 Admin Template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="{% static 'admin/apple-icon.png' %}">
+    <link rel="shortcut icon" href="{% static 'admin/favicon.ico' %}">
+
+
+    <link rel="stylesheet" href="{% static 'admin/vendors/bootstrap/dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/font-awesome/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/themify-icons/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/flag-icon-css/css/flag-icon.min.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/vendors/selectFX/css/cs-skin-elastic.css' %}">
+
+    <link rel="stylesheet" href="{% static 'admin/css/style.css' %}">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <script type="text/javascript" src="{% static 'tools/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'tools/jquery.validate.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $("#myform").validate();
+        });
+    </script>
+    <style>
+        .error {
+            color: red !important;
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+    <!-- Left Panel -->
+
+    {% include 'admin/sidebar.html' %}
+    <!-- Left Panel -->
+
+    <!-- Right Panel -->
+
+    <div id="right-panel" class="right-panel">
+
+        <!-- Header-->
+        {% include 'admin/header.html' %}
+        <!-- Header-->
+
+        <div class="breadcrumbs">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Dashboard</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+                            <li><a href="#">Dashboard</a></li>
+                            <li><a href="#">Forms</a></li>
+                            <li class="active">Basic</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content mt-3">
+            <div class="animated fadeIn">
+
+
+            </div>
+            <!--/.col-->
+
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Update Product</strong>
+                    </div>
+                    <div class="card-body card-block">
+                        {% if messages %}
+                        {% for msg in messages %}
+                        <div class="alert alert-{{msg.level_tag}}" role="alert">
+                            {{msg.message}}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        <form action="/update-product-process/{{mydata.0}}" id="myform" method="post" enctype="multipart/form-data"
+                            class="form-horizontal">
+                            {% csrf_token %}
+
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Name" class=" form-control-label">Name</label>
+                                </div>
+                                <div class="col-12 col-md-9"><input type="Name" id="Name" name="txt1"
+                                        placeholder="Enter Name" value="{{mydata.1}}" class="form-control" required><small
+                                        class="form-text text-muted"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Price" class=" form-control-label">Price</label>
+                                </div>
+                                <div class="col-12 col-md-9"><input type="number" id="Price" name="txt2"
+                                        placeholder="Enter Price" value="{{mydata.2}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Details"
+                                        class=" form-control-label">Details</label></div>
+                                <div class="col-12 col-md-9"><input type="text" id="Details" name="txt3"
+                                        placeholder="Enter Details" value="{{mydata.3}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Color" class=" form-control-label">Color</label>
+                                </div>
+                                <div class="col-12 col-md-9"><input type="text" id="Color" name="txt4"
+                                        placeholder="Enter Color" value="{{mydata.4}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Modelno"
+                                        class=" form-control-label">Modelno</label></div>
+                                <div class="col-12 col-md-9"><input type="number" id="Modelno" name="txt5"
+                                        placeholder="Enter Modelno" value="{{mydata.5}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Image" class=" form-control-label">Image</label>
+                                </div>
+                                <div class="col-12 col-md-9"><input type="text" id="Image" name="txt6"
+                                        placeholder="Enter Image" value="{{mydata.6}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Stock" class=" form-control-label">Stock</label>
+                                </div>
+                                <div class="col-12 col-md-9"><input type="number" id="Stock" name="txt7"
+                                        placeholder="Enter Stock" value="{{mydata.7}}" class="form-control" required><small
+                                        class="help-block form-text"></small></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Subcategory_id"
+                                        class=" form-control-label=">Subcategory</label></div>
+                                <div class="col-12 col-md-9">
+                                    <select name="txt8" class="form-control">
+                                        {% for i in sdata %}
+                                        <option value="{{i.0}}">{{i.1}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-3"><label for="Brand_id"
+                                        class=" form-control-label">Brand</label></div>
+                                <div class="col-12 col-md-9">
+                                    <select name="txt9" class="form-control">
+                                        {% for i in bdata %}
+                                        <option value="{{i.0}}">{{i.1}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fa fa-dot-circle-o"></i> Submit
+                        </button>
+                        <button type="reset" class="btn btn-danger btn-sm">
+                            <i class="fa fa-ban"></i> Reset
+                        </button>
+                    </div>
+                    </form>
+
+                </div>
+            </div><!-- .animated -->
+        </div><!-- .content -->
+    </div><!-- /#right-panel -->
+    <!-- Right Panel -->
+
+
+    <script src="static/admin/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="static/admin/vendors/popper.js/dist/umd/popper.min.js"></script>
+
+    <script src="static/admin/vendors/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="static/admin/vendors/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="static/admin/vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="static/admin/assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Contact</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'user/assets/images/favicon.png'%}">
+
+    <!-- CSS
+    ============================================ -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/bootstrap.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/font-awesome.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/flaticon/flaticon.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick-theme.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/jquery-ui.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/sal.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/magnific-popup.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/base.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/style.min.css'%}">
+    <script type="text/javascript" src="{% static 'user/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'user/jquery.validate.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $("#contact").validate();
+        });
+    </script>
+    <style>
+        .error,
+        .form-control {
+            color: red;
+        }
+    </style>
+</head>
+
+
+<body class="sticky-header">
+    <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+<![endif]-->
+    <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+    <!-- Start Header -->
+    {% include 'user/header.html' %}
+    <!-- End Header -->
+<br>
+<br>
+<br>
+<br><br><br>
+<center>
+    <h1>Hi, {{request.session.user_email}}</h1>
+    
+    <h2><a href="/user/shop">Shop Now</a></h2>
+   <h4> <a href="/user/changepassword">Changepassword </a> |
+    <a href="/userlogout">Logout</a>
+</h4>
+</center>
+    <br>
+    <br>
+    <br><br><br>
+    <!-- Start Footer Area  -->
+    {% include 'user/footer.html' %}
+    <!-- End Footer Area  -->
+
+
+
+    <!-- JS
+============================================ -->
+    <!-- Modernizer JS -->
+    <script src="static/user/assets/js/vendor/modernizr.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="static/user/assets/js/vendor/jquery.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="static/user/assets/js/vendor/popper.min.js"></script>
+    <script src="static/user/assets/js/vendor/bootstrap.min.js"></script>
+    <script src="static/user/static/user/assets/js/vendor/slick.min.js"></script>
+    <script src="static/user/assets/js/vendor/js.cookie.js"></script>
+    <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+    <script src="static/user/assets/js/vendor/jquery-ui.min.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.countdown.min.js"></script>
+    <script src="static/user/assets/js/vendor/sal.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.magnific-popup.min.js"></script>
+    <script src="static/user/assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/counterup.js"></script>
+    <script src="static/user/assets/js/vendor/waypoints.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="static/user/assets/js/main.js"></script>
+
+</body>
+
+</html>

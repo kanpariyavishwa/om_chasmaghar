@@ -1,0 +1,141 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Vieworder</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'user/assets/images/favicon.png'%}">
+
+    <!-- CSS
+    ============================================ -->
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/bootstrap.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/font-awesome.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/flaticon/flaticon.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/slick-theme.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/jquery-ui.min.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/sal.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/magnific-popup.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/vendor/base.css'%}">
+    <link rel="stylesheet" href="{% static 'user/assets/css/style.min.css'%}">
+
+</head>
+
+
+<body class="sticky-header">
+    <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+<![endif]-->
+    <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+    <!-- Start Header -->
+    {% include 'user/header.html' %}
+    <!-- End Header -->
+
+    <main class="main-wrapper">
+
+        <!-- Start Cart Area  -->
+        <div class="axil-product-cart-area axil-section-gap">
+            <div class="container">
+                <div class="axil-product-cart-wrap">
+                    <div class="product-table-heading">
+                        <h4 class="title">My Order</h4>
+                        <!-- <a href="#" class="cart-clear">Clear Shoping Cart</a> -->
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table axil-product-table axil-cart-table mb--40">
+                            <thead>
+                                <tr>
+                                    <!-- <th scope="col" class="product-remove">Remove</th> -->
+                                    <th>ID</th>
+                                    <th>OrderDate</th>
+                                    <th>OrderStatus</th>
+                                    <th>ShippingName</th>
+                                    <th>Shipping Mobile</th>
+                                    <th>Shipping Address</th>
+                                   
+                                  
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in mydata %}
+                                <tr>
+                                    <!-- <td><a href='/user/cartremove/{{i.0}}'>Remove</a></td> -->
+                                    <td>{{i.0}}</td>
+                                    <td>{{i.1}}</td>
+                                    <td>{{i.2}}</td>
+                                    <td>{{i.3}}</td>
+                                    <td>{{i.4}}</td>
+                                    <td>{{i.5}}</td>
+                                   
+                                     
+                                    
+                                    <td><a href="/user/orderdetailsview/{{i.0}}">Details</a> |
+                                    <a href='/user/orderremove/{{i.0}}'>Cancel</a></td>
+                                </tr>
+                                {% endfor %}
+                              
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cart-update-btn-area">
+                        <div class="input-group product-cupon">
+                       
+                        </div>
+                        <!-- <div class="update-btn">
+                       
+                            <a href="/user/placeorder" class="axil-btn btn-outline">Confirm Order</a>
+                        </div> -->
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <!-- End Cart Area  -->
+
+    </main>
+
+ 
+    <!-- Start Footer Area  -->
+    {% include 'user/footer.html' %}
+    <!-- End Footer Area  -->
+
+   
+
+
+ 
+    <!-- JS
+============================================ -->
+    <!-- Modernizer JS -->
+    <script src="static/user/assets/js/vendor/modernizr.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="static/user/assets/js/vendor/jquery.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="static/user/assets/js/vendor/popper.min.js"></script>
+    <script src="static/user/assets/js/vendor/bootstrap.min.js"></script>
+    <script src="static/user/assets/js/vendor/slick.min.js"></script>
+    <script src="static/user/assets/js/vendor/js.cookie.js"></script>
+    <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+    <script src="static/user/assets/js/vendor/jquery-ui.min.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.countdown.min.js"></script>
+    <script src="static/user/assets/js/vendor/sal.js"></script>
+    <script src="static/user/assets/js/vendor/jquery.magnific-popup.min.js"></script>
+    <script src="static/user/assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="static/user/assets/js/vendor/counterup.js"></script>
+    <script src="static/user/assets/js/vendor/waypoints.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="static/user/assets/js/main.js"></script>
+
+</body>
+
+</html>
